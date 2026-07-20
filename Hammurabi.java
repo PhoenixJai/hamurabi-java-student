@@ -55,7 +55,8 @@ public class Hammurabi {
         int harvestAmount;
         int ratsAte;
         int landPrice;
-
+        
+        int totalStarved = 0;
 
 
         // int population, grain, acres, landValue, price, bushels, acresOwned;
@@ -93,6 +94,9 @@ public class Hammurabi {
         }
         
         harvestAmount = harvest(acresPlanted, acresPlanted);
+
+        int perAcreYield = harvestAmount / acresPlanted;
+
         ratsAte = grainEatenByRats(bushels);
         landPrice = newCostOfLand();
 
@@ -110,9 +114,14 @@ public class Hammurabi {
                 gameOver = true;
             }
 
+            printSummary(year, howManyPeopleStarved, newArrivals, population, harvestAmount, perAcreYield, ratsAte, bushels, acresOwned, landPrice);
+
+            totalStarved += howManyPeopleStarved;
+
             year++;
-        }
+        } //end while loop
        
+        finalSummary(totalStarved, population, acresOwned);
 
 
     } //end playGame
@@ -238,7 +247,43 @@ public class Hammurabi {
 
         /////////////Necessary Calculations//////////////
         
-       
+   public void printSummary(int year, int howManyPeopleStarved, int newArrivals, int population,
+                   int harvestAmount, int perAcreYield, int ratsAte, int bushels, int acresOwned, int landPrice) {
+    System.out.println("O great Hammurabi!");
+    System.out.println("You are in year " + year + " of your ten year rule.");
+    System.out.println("In the previous year " + howManyPeopleStarved + " people starved to death.");
+    System.out.println("In the previous year " + newArrivals + " people entered the kingdom.");
+    System.out.println("The population is now " + population + ".");
+    System.out.println("We harvested " + harvestAmount + " bushels at " + perAcreYield + " bushels per acre.");
+    System.out.println("Rats destroyed " + ratsAte + " bushels, leaving " + bushels + " bushels in storage.");
+    System.out.println("The city owns " + acresOwned + " acres of land.");
+    System.out.println("Land is currently worth " + landPrice + " bushels per acre.");
+}
+
+
+    //review       
+   public void finalSummary(int totalStarved, int population, int acresOwned) {
+    System.out.println("\nYour ten-year reign has ended, O Hammurabi.");
+    System.out.println("A total of " + totalStarved + " people starved during your rule.");
+
+    if (population == 0) {
+        System.out.println("Your kingdom has no people left. A grim legacy.");
+        return;
+    }
+
+    int acresPerPerson = acresOwned / population;
+    System.out.println("You leave behind " + acresPerPerson + " acres per person.");
+
+    if (totalStarved > 0 && acresPerPerson < 7) {
+        System.out.println("A despotic ruler — you have been dismissed from office!");
+    } else if (acresPerPerson >= 10) {
+        System.out.println("A fantastic performance, worthy of celebration!");
+    } else if (acresPerPerson >= 7) {
+        System.out.println("A satisfactory reign. The people are content.");
+    } else {
+        System.out.println("Your rule was mediocre at best.");
+    }
+}
 
 
 //other methods go here
